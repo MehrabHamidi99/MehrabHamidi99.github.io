@@ -98,7 +98,9 @@ def main():
     posts.sort(key=lambda p: p['date'], reverse=True)
     env = Environment(loader=FileSystemLoader(ROOT / 'portfolio/templates'), autoescape=select_autoescape(['html']), undefined=StrictUndefined)
     env.filters['date_label'] = lambda value: date_value(value).strftime('%b %d, %Y')
-    env.filters['author_highlight'] = lambda value: Markup('<strong>Mehrab Hamidi</strong>').join(escape(part) for part in value.split('Mehrab Hamidi'))
+    author_name = profile['name']
+    highlighted_name = Markup('<strong class="author-highlight">{}</strong>').format(author_name)
+    env.filters['author_highlight'] = lambda value: highlighted_name.join(escape(part) for part in value.split(author_name))
     schema = {'@context': 'https://schema.org', '@type': 'Person', 'name': profile['name'], 'url': profile['url'], 'jobTitle': 'Machine Learning Researcher', 'image': profile['url'] + '/assets/portfolio/portrait-mila.jpg', 'sameAs': [item['url'] for item in profile['links']]}
     asset_version = hashlib.sha256(b''.join((ROOT / 'portfolio/static' / name).read_bytes() for name in ['site.css', 'site.js'])).hexdigest()[:12]
     context = dict(asset_version=asset_version, profile=profile, publications=publications, products=products, news=news, posts=posts, year=TODAY.year, schema=schema, post=None)

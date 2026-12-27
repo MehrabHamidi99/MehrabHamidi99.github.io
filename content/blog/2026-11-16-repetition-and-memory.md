@@ -227,7 +227,7 @@ The [project repository](https://github.com/MehrabHamidi99/representation_collap
 
 ## Cite this post
 
-Hamidi, Mehrab. “Does repetition erase memory? A Floquet view.” Research blog post, November 16, 2026. [Permanent link](https://mehrabhamidi99.github.io/blog/repetition-and-memory/).
+<strong class="author-highlight">Hamidi, Mehrab</strong>. “Does repetition erase memory? A Floquet view.” Research blog post, November 16, 2026. [Permanent link](https://mehrabhamidi99.github.io/blog/repetition-and-memory/).
 
 ```bibtex
 @misc{hamidi2026repetitionmemory,
