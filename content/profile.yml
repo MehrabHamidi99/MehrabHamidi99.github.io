@@ -93,10 +93,11 @@ personal:
       image: /assets/portfolio/personal/market.webp
       thumbnail: /assets/portfolio/personal/market-small.webp
       alt: A market stall displays colorful rings of dried fruit and nuts beneath hanging fruit.
-    - title: Above the haze
-      image: /assets/portfolio/personal/mountain.webp
-      thumbnail: /assets/portfolio/personal/mountain-small.webp
-      alt: A mountain rises through the haze beyond the city rooftops.
+    - title: Oka Beach
+      image: /assets/portfolio/personal/oka-beach.webp
+      thumbnail: /assets/portfolio/personal/oka-beach-small.webp
+      size: [660, 880]
+      alt: Moonlight reflects on the water at Oka Beach, with distant lights along the shore.
     - title: Twin spires
       image: /assets/portfolio/personal/spires.webp
       thumbnail: /assets/portfolio/personal/spires-small.webp

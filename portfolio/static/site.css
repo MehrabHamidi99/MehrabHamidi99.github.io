@@ -53,6 +53,7 @@ strong.author-highlight{font-weight:700;white-space:nowrap;background:#ffe4a0;co
 .photo-link,.personal-preview{display:block}
 .photo-link{cursor:zoom-in}
 .photo-link img,.personal-preview img{display:block;width:100%;height:auto;border-radius:5px}
+.photo-grid img{aspect-ratio:3/2;object-fit:cover;object-position:50% 48%}
 .photo-caption{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;color:var(--muted);font-size:13px;margin-top:12px}
 .photo-caption .text-link{color:var(--ink);padding-bottom:1px}
 .personal-preview:hover .text-link{color:var(--accent)}
