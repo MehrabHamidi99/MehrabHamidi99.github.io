@@ -63,7 +63,9 @@ if (viewer && typeof viewer.showModal === 'function') {
   const showPhoto = position => {
     index = (position + photos.length) % photos.length;
     const link = photos[index];
-    image.alt = link.dataset.alt || link.querySelector('img').alt;
+    const preview = link.querySelector('img');
+    viewer.style.setProperty('--photo-ratio', preview.getAttribute('width') / preview.getAttribute('height'));
+    image.alt = preview.alt;
     image.src = link.href;
     caption.textContent = link.dataset.photo;
   };

@@ -42,11 +42,15 @@ def main():
     profile = read_yaml('profile.yml')
     required(profile, ['name', 'email', 'url', 'headline', 'intro', 'personal'], 'Profile')
     personal = profile['personal']
-    required(personal, ['photos', 'home_photo', 'channel', 'channel_url', 'hobbies'], 'Personal')
+    required(personal, ['photos', 'iran_photos', 'home_photo', 'channel', 'channel_url',
+                        'channel_image', 'hobbies', 'music_photos'], 'Personal')
     check_link(personal['channel_url'])
-    for photo in [personal['home_photo'], *personal['photos']]:
+    check_link(personal['channel_image'])
+    for photo in [*personal['photos'], *personal['iran_photos'], personal['home_photo'], *personal['music_photos']]:
         required(photo, ['title', 'image', 'alt'], 'Photograph')
         check_link(photo['image'])
+        if 'thumbnail' in photo:
+            check_link(photo['thumbnail'])
     publications = read_yaml('publications.yml') or []
     ids = set()
     for paper in publications:
@@ -135,7 +139,7 @@ def main():
     render('publications.html', '/publications/', 'Publications', 'Papers and preprints by Mehrab Hamidi on deep learning, optimization, and interpretability.', 'publications')
     render('news.html', '/news/', 'News', 'Research news and milestones from Mehrab Hamidi.', 'news')
     render('blog.html', '/blog/', 'Research notes', 'Notes on neural networks, interpretability, and temporal graph learning.', 'blog')
-    render('personal.html', '/personal/', 'Personal', 'See photographs by Mehrab Hamidi, meet his cat Iran, and watch the animations he makes with his partner for Neda Stories.', 'personal', personal=personal)
+    render('personal.html', '/personal/', 'Personal', f"See photographs by Mehrab Hamidi, meet his cat Iran, and watch the animations he makes with his partner on {personal['channel']}.", 'personal', personal=personal)
     render('cv.html', '/cv/', 'Curriculum vitae', 'Education, research experience, and selected publications of Mehrab Hamidi.', 'cv')
     render('404.html', '/404.html', 'Page not found', 'Find publications, research notes, and contact details for Mehrab Hamidi.', '')
     for post in posts:

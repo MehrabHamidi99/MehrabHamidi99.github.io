@@ -19,7 +19,9 @@ Copy the CitePeek entry in `content/products.yml` and update its details, links,
 
 ## Update the Personal page
 
-Edit `personal` in `content/profile.yml` to change the gallery, channel link, or hobbies. Put 3:2 web copies with metadata removed in `portfolio/static/personal/` and use paths under `/assets/portfolio/personal/`. The homepage shows `home_photo`. Set `home_photo_link` on a related gallery photo to link to that image from its caption.
+Edit `personal` in `content/profile.yml` to change the gallery, channel, or hobbies. Put web copies with metadata removed in `portfolio/static/personal/` and use paths under `/assets/portfolio/personal/`.
+
+Each entry uses `image` for the enlarged view and an optional `thumbnail` in the grid. Keep their proportions the same. Set `size` to the preview width and height in pixels if they differ from 780 × 520. The homepage also features the last photo in Iran’s gallery, `home_photo`. Use a signed-out screenshot of the public YouTube channel for `channel_image`. The root `photos/` folder holds local originals and is ignored by Git.
 
 ## Add news
 

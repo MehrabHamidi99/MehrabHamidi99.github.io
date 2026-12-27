@@ -73,20 +73,80 @@ skills:
 award: Inter-Math-AI Scholarship, 2024
 personal:
   photos:
+    - title: Flight at sunset
+      image: /assets/portfolio/personal/flight.webp
+      thumbnail: /assets/portfolio/personal/flight-small.webp
+      alt: A plane crosses a golden sky as the setting sun lights up a rooftop railing.
     - title: Sunlight on water
       image: /assets/portfolio/personal/water.webp
+      thumbnail: /assets/portfolio/personal/water-small.webp
       alt: Sunlight glitters on rippling water below a hazy mountain ridge.
+    - title: The clock tower
+      image: /assets/portfolio/personal/clocktower.webp
+      thumbnail: /assets/portfolio/personal/clocktower-small.webp
+      alt: An illuminated clock tower and blue beams of light reflect in a pool at night.
+    - title: Cathedral walk
+      image: /assets/portfolio/personal/cathedral.webp
+      thumbnail: /assets/portfolio/personal/cathedral-small.webp
+      alt: Tree shadows stretch across a broad walkway leading to a stone cathedral.
+    - title: At the market
+      image: /assets/portfolio/personal/market.webp
+      thumbnail: /assets/portfolio/personal/market-small.webp
+      alt: A market stall displays colorful rings of dried fruit and nuts beneath hanging fruit.
+    - title: Above the haze
+      image: /assets/portfolio/personal/mountain.webp
+      thumbnail: /assets/portfolio/personal/mountain-small.webp
+      alt: A mountain rises through the haze beyond the city rooftops.
+    - title: Twin spires
+      image: /assets/portfolio/personal/spires.webp
+      thumbnail: /assets/portfolio/personal/spires-small.webp
+      alt: Two church towers stand in silhouette against a pink and lavender sky.
     - title: A pool of light
       image: /assets/portfolio/personal/streetlight.webp
+      thumbnail: /assets/portfolio/personal/streetlight-small.webp
       alt: A single lamp on a concrete wall casts a white reflection across wet pavement.
-    - title: Iran, my cat
+  iran_photos:
+    - title: Paws together
+      image: /assets/portfolio/personal/iran-paws.webp
+      thumbnail: /assets/portfolio/personal/iran-paws-small.webp
+      size: [660, 880]
+      alt: Iran sits between two uprights with both front paws resting side by side.
+    - title: Looking up
+      image: /assets/portfolio/personal/iran-looking-up.webp
+      thumbnail: /assets/portfolio/personal/iran-looking-up-small.webp
+      size: [660, 880]
+      alt: Iran looks up at the camera from a gray bedspread.
+    - title: A sunny spot
+      image: /assets/portfolio/personal/iran-sunlight.webp
+      thumbnail: /assets/portfolio/personal/iran-sunlight-small.webp
+      size: [660, 880]
+      alt: Iran sits on the back of a chair beside stripes of sunlight on the wall.
+    - title: Up close
+      image: /assets/portfolio/personal/iran-close-up.webp
+      thumbnail: /assets/portfolio/personal/iran-close-up-small.webp
+      size: [660, 495]
+      alt: A close-up of Iran's green eyes and white whiskers against a patterned blanket.
+    - title: Peeking over the sofa
       image: /assets/portfolio/personal/iran.webp
+      thumbnail: /assets/portfolio/personal/iran-small.webp
       alt: Iran, my tabby cat, peeks over the edge of the sofa.
-      home_photo_link: With glasses
   home_photo:
     title: My cat Iran trying on glasses
     image: /assets/portfolio/personal/iran-glasses.webp
+    size: [1050, 700]
     alt: Iran peeks through a pair of round glasses held above the sofa.
-  channel: Neda Stories
+  channel: '@Neda-Stories'
   channel_url: https://www.youtube.com/@Neda-Stories
+  channel_image: /assets/portfolio/personal/neda-stories.webp
   hobbies: I play the kamancheh and enjoy working out.
+  music_photos:
+    - title: Playing the kamancheh
+      image: /assets/portfolio/personal/kamancheh.webp
+      thumbnail: /assets/portfolio/personal/kamancheh-small.webp
+      size: [660, 880]
+      alt: Mehrab Hamidi playing the kamancheh outdoors under a clear sky.
+    - title: Kamancheh and cello
+      image: /assets/portfolio/personal/duet.webp
+      thumbnail: /assets/portfolio/personal/duet-small.webp
+      size: [660, 880]
+      alt: Mehrab Hamidi and a cellist playing together in front of a black curtain.

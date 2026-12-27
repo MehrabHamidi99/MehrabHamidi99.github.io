@@ -49,29 +49,43 @@ strong.author-highlight{font-weight:700;white-space:nowrap;background:#ffe4a0;co
 /* Personal photography and interests */
 .personal-page .page-heading{margin-bottom:38px}
 .personal-page h2{font-size:clamp(22px,2vw,26px);letter-spacing:-.03em}
-.photo-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:20px}
+.photo-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px 20px;margin-top:20px}
 .photo-link,.personal-preview{display:block}
 .photo-link{cursor:zoom-in}
 .photo-link img,.personal-preview img{display:block;width:100%;height:auto;border-radius:5px}
 .photo-caption{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;color:var(--muted);font-size:13px;margin-top:12px}
 .photo-caption .text-link{color:var(--ink);padding-bottom:1px}
-.personal-preview:hover .text-link,.photo-caption a:hover{color:var(--accent)}
-.personal-interests{display:grid;grid-template-columns:1fr 1fr;gap:35px;margin-top:42px;padding-top:36px;border-top:1px solid var(--line)}
-.personal-interests p{margin:12px 0;font-size:15px}
+.personal-preview:hover .text-link{color:var(--accent)}
+.iran-section{margin-top:42px}
+.iran-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px;margin-top:20px}
+.iran-grid img{aspect-ratio:1;object-fit:cover;object-position:50% 15%}
+.personal-interests{display:grid;grid-template-columns:1.28fr 1fr;gap:40px;margin-top:48px;padding-top:44px;border-top:1px solid var(--line)}
+.personal-interests section{display:flex;flex-direction:column}
+.personal-interests p{margin:10px 0 20px;font-size:15px}
+.personal-interests .text-link{padding-bottom:0}
+.music-grid,.channel-preview{margin-top:auto}
+.music-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.channel-preview{display:block;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.channel-preview:hover{border-color:var(--green)}
+.channel-preview img{display:block;width:100%;height:auto}
 body:has(.photo-viewer[open]){overflow:hidden}
-.photo-viewer{width:min(94vw,1200px,calc(144vh - 108px));width:min(94vw,1200px,calc(144dvh - 108px));max-width:none;max-height:96vh;padding:0;border:none;border-radius:6px;background:var(--bg);color:var(--ink)}
+.photo-viewer{--photo-height:calc(96vh - 80px);width:min(94vw,1200px,calc(var(--photo-height) * var(--photo-ratio)));min-width:min(94vw,320px);max-width:none;max-height:96vh;padding:0;border:none;border-radius:6px;background:var(--bg);color:var(--ink)}
+@supports(height:100dvh){.photo-viewer{--photo-height:calc(96dvh - 80px)}}
 .photo-viewer::backdrop{background:rgba(10,18,15,.86)}
-.photo-viewer img{width:100%;height:auto;display:block;aspect-ratio:3/2;object-fit:contain}
+.photo-viewer img{width:100%;height:auto;max-height:var(--photo-height);display:block;aspect-ratio:var(--photo-ratio);object-fit:contain}
 .photo-controls{display:flex;gap:12px;align-items:center;padding:12px 16px;font-size:14px}
 #photo-caption{flex:1;text-align:center}
 .photo-controls button{display:grid;place-items:center;color:var(--ink);width:42px;height:42px;font-size:20px;line-height:1;border-radius:4px;border:1px solid var(--line);background:none}
 .photo-controls button:hover{background:var(--soft)}
 @media(min-width:801px) and (max-width:900px){nav{gap:12px}.header-inner{gap:12px}}
-@media(max-width:800px){.photo-grid{gap:16px}.photo-caption{gap:6px}.personal-interests{gap:24px}}
+@media(max-width:950px){.photo-grid{gap:22px 16px}.photo-caption{gap:6px}.iran-grid{gap:12px}.personal-interests{gap:24px}}
 @media(max-width:700px){
   .personal-page .page-heading{margin-bottom:30px}
-  .photo-grid,.personal-interests{grid-template-columns:1fr;gap:26px}
+  .photo-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 12px}
+  .iran-section{margin-top:32px}
+  .iran-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
   .photo-caption{margin-top:8px}
-  .personal-interests{margin-top:32px;padding-top:28px}
+  .personal-interests{grid-template-columns:1fr;gap:32px;margin-top:32px;padding-top:28px}
+  .music-grid{gap:12px}
   .photo-controls{gap:6px;padding:10px;font-size:12px}
 }

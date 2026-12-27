@@ -17,3 +17,5 @@ __pycache__/
 .DS_Store
 # Independent Overleaf checkout. Only the two exported PDFs are public.
 /cv/
+# Local camera originals. The public site uses web copies in portfolio/static/personal.
+/photos/

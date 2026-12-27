@@ -1,4 +1,10 @@
 {% extends 'base.html' %}
+{% macro photo_link(photo, lazy=true) %}
+  {% set width, height = photo.size|default([780, 520]) %}
+  <a class="photo-link" href="{{ photo.image }}" data-photo="{{ photo.title }}" aria-label="Enlarge {{ photo.title }}">
+    <img src="{{ photo.thumbnail|default(photo.image) }}" alt="{{ photo.alt }}" width="{{ width }}" height="{{ height }}"{% if lazy %} loading="lazy"{% endif %}>
+  </a>
+{% endmacro %}
 {% block content %}
 <div class="container page-content personal-page">
   <header class="page-heading">
@@ -10,28 +16,37 @@
     <div class="photo-grid">
       {% for photo in personal.photos %}
       <figure>
-        <a class="photo-link" href="{{ photo.image }}" data-photo="{{ photo.title }}" aria-label="Enlarge {{ photo.title }}">
-          <img src="{{ photo.image }}" alt="{{ photo.alt }}" width="1650" height="1100">
-        </a>
-        <figcaption class="photo-caption">
-          {{ photo.title }}
-          {% if photo.home_photo_link is defined %}
-          <a href="{{ personal.home_photo.image }}" data-photo="{{ personal.home_photo.title }}" data-alt="{{ personal.home_photo.alt }}" class="text-link">{{ photo.home_photo_link }} <span aria-hidden="true">↗</span></a>
-          {% endif %}
-        </figcaption>
+        {{ photo_link(photo, loop.index > 4) }}
+        <figcaption class="photo-caption">{{ photo.title }}</figcaption>
       </figure>
       {% endfor %}
     </div>
   </section>
+  <section class="iran-section" aria-labelledby="iran">
+    <h2 id="iran">Iran, my cat</h2>
+    <div class="iran-grid">
+      {% for photo in personal.iran_photos %}
+        {{ photo_link(photo) }}
+      {% endfor %}
+      {{ photo_link(personal.home_photo) }}
+    </div>
+  </section>
   <div class="personal-interests">
-    <section>
-      <h2>Animation</h2>
-      <p>My partner and I make animated stories.</p>
-      <a class="text-link" href="{{ personal.channel_url }}">Watch {{ personal.channel }} on YouTube <span aria-hidden="true">↗</span></a>
+    <section aria-labelledby="animation">
+      <h2 id="animation">Animation</h2>
+      <p>My partner and I make animated stories. <a class="text-link" href="{{ personal.channel_url }}">Watch {{ personal.channel }} on YouTube <span aria-hidden="true">↗</span></a></p>
+      <a class="channel-preview" href="{{ personal.channel_url }}">
+        <img src="{{ personal.channel_image }}" alt="{{ personal.channel }} on YouTube, with five thumbnails from our animated Shorts." width="1719" height="869" loading="lazy">
+      </a>
     </section>
-    <section>
-      <h2>Music & exercise</h2>
+    <section aria-labelledby="music">
+      <h2 id="music">Music &amp; exercise</h2>
       <p>{{ personal.hobbies }}</p>
+      <div class="music-grid">
+        {% for photo in personal.music_photos %}
+          {{ photo_link(photo) }}
+        {% endfor %}
+      </div>
     </section>
   </div>
   <dialog class="photo-viewer" aria-labelledby="photo-caption">
