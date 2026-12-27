@@ -25,8 +25,8 @@
       document.querySelector('meta[name="theme-color"]').content = dark ? '#131c19' : '#f8f8f3';
     })();
   </script>
-  <link rel="stylesheet" href="/assets/portfolio/site.css?v=f7d2851c845d">
-  <script src="/assets/portfolio/site.js?v=f7d2851c845d" defer></script>
+  <link rel="stylesheet" href="/assets/portfolio/site.css?v=7cfa1ea02198">
+  <script src="/assets/portfolio/site.js?v=7cfa1ea02198" defer></script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "image": "https://mehrabhamidi99.github.io/assets/portfolio/portrait-mila.jpg", "jobTitle": "Machine Learning Researcher", "name": "Mehrab Hamidi", "sameAs": ["https://scholar.google.com/citations?user=hsU_jcQAAAAJ\u0026hl=en", "https://github.com/MehrabHamidi99", "https://www.linkedin.com/in/mehrab-hamidi-42025b192/", "https://mila.quebec/en/directory/mehrab-hamidi"], "url": "https://mehrabhamidi99.github.io"}</script>
 </head>
 <body>
@@ -60,7 +60,7 @@
     </div>
   </div>
 </header>
-<main id="main"><article class="container page-content article-container"><a class="back-link" href="/blog/">← All research notes</a><header class="page-heading"><div class="eyebrow">Research notes / 18 min read</div><h1>Does repetition erase memory? A Floquet view</h1><p class="article-summary">What periodic dynamics can tell us about recurrent memory—and what graph failures, contracting trajectories, and a bit retained for 6,144 steps actually show.</p><div class="article-byline">Mehrab Hamidi <span>·</span> <time datetime="2026-11-16">Nov 16, 2026</time></div></header><div class="prose"><p>A model sees the same pattern again and again. Its internal activity settles into a rhythm. Some directions in its state shrink. Has it forgotten something?</p>
+<main id="main"><article class="container page-content article-container"><a class="back-link" href="/blog/">← All research notes</a><header class="page-heading"><div class="eyebrow">Research notes / 18 min read</div><h1>Does repetition erase memory? A Floquet view</h1><p class="article-summary">What periodic dynamics can tell us about recurrent memory—and what graph failures, contracting trajectories, and a bit retained for 6,144 steps actually show.</p><div class="article-byline"><strong class="author-highlight">Mehrab Hamidi</strong> <span>·</span> <time datetime="2026-11-16">Nov 16, 2026</time></div></header><div class="prose"><p>A model sees the same pattern again and again. Its internal activity settles into a rhythm. Some directions in its state shrink. Has it forgotten something?</p>
 <p>That is the question behind our <a href="https://github.com/MehrabHamidi99/representation_collapse">representation collapse project</a>. It started with temporal graph models that become worse at predicting a graph while that graph keeps repeating. Floquet theory seemed a natural way to investigate: study the internal dynamics over one cycle, then ask what survives repeated cycles.</p>
 <p>The theory gives us a precise language for that question. It also exposes a trap. <strong>A shrinking perturbation, a low-dimensional state cloud, and the loss of useful memory are three different observations.</strong> They can occur together, but none automatically establishes the others.</p>
 <p>The evidence is mixed. We reproduced a graph prediction failure, but separate LSTMs retain one bit through 6,144 distractor steps and four bits through 1,536. The dynamical evidence remains incomplete. Together, these results narrow the question: what distinguishes a recurrent model that loses a useful memory from one that preserves it through repetition?</p>
@@ -171,7 +171,7 @@ largest singular value: σ_max(M) = max ||Mv|| / ||v||, over v ≠ 0
 <h2 id="evidence-and-further-reading">Evidence and further reading</h2>
 <p>The <a href="https://github.com/MehrabHamidi99/representation_collapse">project repository</a> contains source, protocols and preserved evidence. Detailed reports cover the <a href="https://github.com/MehrabHamidi99/representation_collapse/blob/b45b354d25731e773aea7dc88dc10f2c877fbe16/docs/October/2026-10-20/local/auto-research/figure10-gclstm-longfit-results-2026-10-20.md">GC-LSTM reconstruction</a>, <a href="https://github.com/MehrabHamidi99/representation_collapse/blob/b45b354d25731e773aea7dc88dc10f2c877fbe16/docs/October/2026-10-20/local/auto-research/repetition-dwell-results-2026-10-20.md">repetition-length sweep</a>, and <a href="https://github.com/MehrabHamidi99/representation_collapse/blob/b45b354d25731e773aea7dc88dc10f2c877fbe16/docs/October/2026-10-23/local/auto-research/onebit-long-horizon-results-2026-10-23.md">one-bit extension</a>. The reconstructed graph and one-bit experiments provide behavioral and state evidence; neither has a measured, certified trained-model Floquet spectrum yet.</p>
 <h2 id="cite-this-post">Cite this post</h2>
-<p>Hamidi, Mehrab. “Does repetition erase memory? A Floquet view.” Research blog post, November 16, 2026. <a href="https://mehrabhamidi99.github.io/blog/repetition-and-memory/">Permanent link</a>.</p>
+<p><strong class="author-highlight">Hamidi, Mehrab</strong>. “Does repetition erase memory? A Floquet view.” Research blog post, November 16, 2026. <a href="https://mehrabhamidi99.github.io/blog/repetition-and-memory/">Permanent link</a>.</p>
 <pre><code class="language-bibtex">@misc{hamidi2026repetitionmemory,
   author = {Mehrab Hamidi},
   title = {Does repetition erase memory? A {Floquet} view},

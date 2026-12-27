@@ -25,8 +25,8 @@
       document.querySelector('meta[name="theme-color"]').content = dark ? '#131c19' : '#f8f8f3';
     })();
   </script>
-  <link rel="stylesheet" href="/assets/portfolio/site.css?v=f7d2851c845d">
-  <script src="/assets/portfolio/site.js?v=f7d2851c845d" defer></script>
+  <link rel="stylesheet" href="/assets/portfolio/site.css?v=7cfa1ea02198">
+  <script src="/assets/portfolio/site.js?v=7cfa1ea02198" defer></script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "image": "https://mehrabhamidi99.github.io/assets/portfolio/portrait-mila.jpg", "jobTitle": "Machine Learning Researcher", "name": "Mehrab Hamidi", "sameAs": ["https://scholar.google.com/citations?user=hsU_jcQAAAAJ\u0026hl=en", "https://github.com/MehrabHamidi99", "https://www.linkedin.com/in/mehrab-hamidi-42025b192/", "https://mila.quebec/en/directory/mehrab-hamidi"], "url": "https://mehrabhamidi99.github.io"}</script>
 </head>
 <body>
@@ -60,7 +60,7 @@
     </div>
   </div>
 </header>
-<main id="main"><article class="container page-content article-container"><a class="back-link" href="/blog/">← All research notes</a><header class="page-heading"><div class="eyebrow">Interpretability / 2 min read</div><h1>Looking inside a vision-based agent</h1><p class="article-summary">What attention patterns and interventions can tell us about behavior—and where interpretation needs care.</p><div class="article-byline">Mehrab Hamidi <span>·</span> <time datetime="2026-11-16">Nov 16, 2026</time></div></header><div class="prose"><p>An agent can appear competent while relying on cues that fail in an unexpected situation. Understanding its behavior requires asking what information it uses and how its internal computations connect to its actions.</p>
+<main id="main"><article class="container page-content article-container"><a class="back-link" href="/blog/">← All research notes</a><header class="page-heading"><div class="eyebrow">Interpretability / 2 min read</div><h1>Looking inside a vision-based agent</h1><p class="article-summary">What attention patterns and interventions can tell us about behavior—and where interpretation needs care.</p><div class="article-byline"><strong class="author-highlight">Mehrab Hamidi</strong> <span>·</span> <time datetime="2026-11-16">Nov 16, 2026</time></div></header><div class="prose"><p>An agent can appear competent while relying on cues that fail in an unexpected situation. Understanding its behavior requires asking what information it uses and how its internal computations connect to its actions.</p>
 <h2 id="a-concrete-example">A concrete example</h2>
 <p>In <a href="https://arxiv.org/abs/2407.12161">Interpretability in Action</a>, my coauthors and I explored VPT, a vision-based Minecraft agent. We analyzed attention patterns and performed interventions to investigate its decision-making.</p>
 <p>The agent attended to recent frames and some earlier key frames. We also observed a striking failure: under a particular visual arrangement, a stationary villager in brown clothing beneath green leaves was treated like a tree trunk.</p>

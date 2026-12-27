@@ -40,3 +40,8 @@
   .product{grid-template-columns:1fr;gap:28px}
   .product p{max-width:none;font-size:14px}
 }
+
+/* Keep the author name together and legible in both themes and in print. */
+strong.author-highlight{font-weight:700;white-space:nowrap;background:#ffe4a0;color:#1c312d;border-radius:2px;padding:.06em .18em}
+@media screen{[data-theme=dark] strong.author-highlight{background:#654716;color:#fff0bd}}
+@media print{strong.author-highlight{text-decoration:underline;text-underline-offset:2px}}

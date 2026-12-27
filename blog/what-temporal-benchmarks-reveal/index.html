@@ -25,8 +25,8 @@
       document.querySelector('meta[name="theme-color"]').content = dark ? '#131c19' : '#f8f8f3';
     })();
   </script>
-  <link rel="stylesheet" href="/assets/portfolio/site.css?v=f7d2851c845d">
-  <script src="/assets/portfolio/site.js?v=f7d2851c845d" defer></script>
+  <link rel="stylesheet" href="/assets/portfolio/site.css?v=7cfa1ea02198">
+  <script src="/assets/portfolio/site.js?v=7cfa1ea02198" defer></script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "image": "https://mehrabhamidi99.github.io/assets/portfolio/portrait-mila.jpg", "jobTitle": "Machine Learning Researcher", "name": "Mehrab Hamidi", "sameAs": ["https://scholar.google.com/citations?user=hsU_jcQAAAAJ\u0026hl=en", "https://github.com/MehrabHamidi99", "https://www.linkedin.com/in/mehrab-hamidi-42025b192/", "https://mila.quebec/en/directory/mehrab-hamidi"], "url": "https://mehrabhamidi99.github.io"}</script>
 </head>
 <body>
@@ -60,7 +60,7 @@
     </div>
   </div>
 </header>
-<main id="main"><article class="container page-content article-container"><a class="back-link" href="/blog/">← All research notes</a><header class="page-heading"><div class="eyebrow">Research notes / 2 min read</div><h1>What a temporal graph benchmark can reveal</h1><p class="article-summary">Why controlled tasks help us ask more precise questions about a model&#39;s ability to reason across time.</p><div class="article-byline">Mehrab Hamidi <span>·</span> <time datetime="2026-11-16">Nov 16, 2026</time></div></header><div class="prose"><p>A strong result on a graph dataset is useful. Understanding <em>which temporal skills</em> produced that result is a different question.</p>
+<main id="main"><article class="container page-content article-container"><a class="back-link" href="/blog/">← All research notes</a><header class="page-heading"><div class="eyebrow">Research notes / 2 min read</div><h1>What a temporal graph benchmark can reveal</h1><p class="article-summary">Why controlled tasks help us ask more precise questions about a model&#39;s ability to reason across time.</p><div class="article-byline"><strong class="author-highlight">Mehrab Hamidi</strong> <span>·</span> <time datetime="2026-11-16">Nov 16, 2026</time></div></header><div class="prose"><p>A strong result on a graph dataset is useful. Understanding <em>which temporal skills</em> produced that result is a different question.</p>
 <p>Temporal graph models encounter relationships that change over time: interactions repeat, an event can have a delayed consequence, and relevant information can be distant in both the graph and its history. A single aggregate score can hide which of these patterns a model actually captures.</p>
 <h2 id="isolate-the-skill">Isolate the skill</h2>
 <p><a href="https://arxiv.org/abs/2507.10183">T-GRAB</a>, a paper I coauthored, studies these questions with controlled synthetic tasks. The benchmark separates skills such as remembering repeated events, tracking delayed effects, and using long-range dependencies. Its evaluation of 11 temporal graph learning methods reveals gaps that can be difficult to diagnose from real-world benchmarks alone.</p>
