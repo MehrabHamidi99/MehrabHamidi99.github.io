@@ -53,6 +53,38 @@ if (navigation && productSection && 'IntersectionObserver' in window) {
   }, { rootMargin: '-100px 0px -150px' });
   sectionObserver.observe(productSection);
 }
+const viewer = document.querySelector('.photo-viewer');
+if (viewer && typeof viewer.showModal === 'function') {
+  const photos = [...document.querySelectorAll('[data-photo]')];
+  const caption = viewer.querySelector('#photo-caption');
+  const image = new Image();
+  viewer.prepend(image);
+  let index = 0;
+  const showPhoto = position => {
+    index = (position + photos.length) % photos.length;
+    const link = photos[index];
+    image.alt = link.dataset.alt || link.querySelector('img').alt;
+    image.src = link.href;
+    caption.textContent = link.dataset.photo;
+  };
+  photos.forEach((link, position) => {
+    link.addEventListener('click', event => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      showPhoto(position);
+      viewer.showModal();
+    });
+  });
+  viewer.addEventListener('click', event => {
+    const step = event.target.closest('[data-step]');
+    if (step) showPhoto(index + Number(step.dataset.step));
+    if (event.target === viewer || event.target.closest('.close-photo')) viewer.close();
+  });
+  viewer.addEventListener('keydown', event => {
+    if (event.key === 'ArrowLeft') showPhoto(index - 1);
+    if (event.key === 'ArrowRight') showPhoto(index + 1);
+  });
+}
 const controls = document.querySelector('.publication-controls');
 if (controls) {
   controls.hidden = false;

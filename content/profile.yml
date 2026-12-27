@@ -71,4 +71,22 @@ skills:
   - name: Mathematical foundations
     items: [Topology, Measure theory, Convex optimization, Game theory]
 award: Inter-Math-AI Scholarship, 2024
-personal: Outside research, I enjoy hiking, tennis, and making music. I play the violin, kamancheh, and saxophone.
+personal:
+  photos:
+    - title: Sunlight on water
+      image: /assets/portfolio/personal/water.webp
+      alt: Sunlight glitters on rippling water below a hazy mountain ridge.
+    - title: A pool of light
+      image: /assets/portfolio/personal/streetlight.webp
+      alt: A single lamp on a concrete wall casts a white reflection across wet pavement.
+    - title: Iran, my cat
+      image: /assets/portfolio/personal/iran.webp
+      alt: Iran, my tabby cat, peeks over the edge of the sofa.
+      home_photo_link: With glasses
+  home_photo:
+    title: My cat Iran trying on glasses
+    image: /assets/portfolio/personal/iran-glasses.webp
+    alt: Iran peeks through a pair of round glasses held above the sofa.
+  channel: Neda Stories
+  channel_url: https://www.youtube.com/@Neda-Stories
+  hobbies: I play the kamancheh and enjoy working out.

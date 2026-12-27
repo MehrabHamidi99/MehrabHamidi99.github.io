@@ -45,3 +45,33 @@
 strong.author-highlight{font-weight:700;white-space:nowrap;background:#ffe4a0;color:#1c312d;border-radius:2px;padding:.06em .18em}
 @media screen{[data-theme=dark] strong.author-highlight{background:#654716;color:#fff0bd}}
 @media print{strong.author-highlight{text-decoration:underline;text-underline-offset:2px}}
+
+/* Personal photography and interests */
+.personal-page .page-heading{margin-bottom:38px}
+.personal-page h2{font-size:clamp(22px,2vw,26px);letter-spacing:-.03em}
+.photo-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:20px}
+.photo-link,.personal-preview{display:block}
+.photo-link{cursor:zoom-in}
+.photo-link img,.personal-preview img{display:block;width:100%;height:auto;border-radius:5px}
+.photo-caption{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;color:var(--muted);font-size:13px;margin-top:12px}
+.photo-caption .text-link{color:var(--ink);padding-bottom:1px}
+.personal-preview:hover .text-link,.photo-caption a:hover{color:var(--accent)}
+.personal-interests{display:grid;grid-template-columns:1fr 1fr;gap:35px;margin-top:42px;padding-top:36px;border-top:1px solid var(--line)}
+.personal-interests p{margin:12px 0;font-size:15px}
+body:has(.photo-viewer[open]){overflow:hidden}
+.photo-viewer{width:min(94vw,1200px,calc(144vh - 108px));width:min(94vw,1200px,calc(144dvh - 108px));max-width:none;max-height:96vh;padding:0;border:none;border-radius:6px;background:var(--bg);color:var(--ink)}
+.photo-viewer::backdrop{background:rgba(10,18,15,.86)}
+.photo-viewer img{width:100%;height:auto;display:block;aspect-ratio:3/2;object-fit:contain}
+.photo-controls{display:flex;gap:12px;align-items:center;padding:12px 16px;font-size:14px}
+#photo-caption{flex:1;text-align:center}
+.photo-controls button{display:grid;place-items:center;color:var(--ink);width:42px;height:42px;font-size:20px;line-height:1;border-radius:4px;border:1px solid var(--line);background:none}
+.photo-controls button:hover{background:var(--soft)}
+@media(min-width:801px) and (max-width:900px){nav{gap:12px}.header-inner{gap:12px}}
+@media(max-width:800px){.photo-grid{gap:16px}.photo-caption{gap:6px}.personal-interests{gap:24px}}
+@media(max-width:700px){
+  .personal-page .page-heading{margin-bottom:30px}
+  .photo-grid,.personal-interests{grid-template-columns:1fr;gap:26px}
+  .photo-caption{margin-top:8px}
+  .personal-interests{margin-top:32px;padding-top:28px}
+  .photo-controls{gap:6px;padding:10px;font-size:12px}
+}

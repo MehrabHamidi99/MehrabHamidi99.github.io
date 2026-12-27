@@ -17,6 +17,10 @@ Keep **Settings → Pages → Deploy from a branch → gh-pages / (root)**, as u
 
 Copy the CitePeek entry in `content/products.yml` and update its details, links, and image paths. Put the icon and screenshot in `portfolio/static/` and refer to them under `/assets/portfolio/`. The homepage shows products in file order at `/#products`.
 
+## Update the Personal page
+
+Edit `personal` in `content/profile.yml` to change the gallery, channel link, or hobbies. Put 3:2 web copies with metadata removed in `portfolio/static/personal/` and use paths under `/assets/portfolio/personal/`. The homepage shows `home_photo`. Set `home_photo_link` on a related gallery photo to link to that image from its caption.
+
 ## Add news
 
 Add an entry to `content/news.yml`. Keep indentation and quote dates. The newest entries appear first automatically; the homepage shows the latest three.

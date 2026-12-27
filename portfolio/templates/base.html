@@ -36,7 +36,7 @@
     <a class="wordmark" href="/" aria-label="Mehrab Hamidi home"><span class="monogram">mh<span>·</span></span><span>Mehrab Hamidi</span></a>
 
     <nav id="navigation" aria-label="Main navigation">
-      {% for label, href, key in [('About', '/', 'home'), ('Publications', '/publications/', 'publications'), ('Products', '/#products', 'products'), ('News', '/news/', 'news'), ('Blog', '/blog/', 'blog'), ('CV', '/cv/', 'cv')] if key != 'products' or products %}
+      {% for label, href, key in [('About', '/', 'home'), ('Publications', '/publications/', 'publications'), ('Products', '/#products', 'products'), ('News', '/news/', 'news'), ('Blog', '/blog/', 'blog'), ('Personal', '/personal/', 'personal'), ('CV', '/cv/', 'cv')] if key != 'products' or products %}
       <a href="{{ href }}" {% if active == key %}aria-current="page"{% endif %}>{{ label }}</a>
       {% endfor %}
       <a class="button button-primary nav-contact" href="mailto:{{ profile.email }}">Get in touch <span aria-hidden="true">↗</span></a>

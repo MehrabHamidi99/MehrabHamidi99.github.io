@@ -40,7 +40,13 @@ def check_link(url):
 
 def main():
     profile = read_yaml('profile.yml')
-    required(profile, ['name', 'email', 'url', 'headline', 'intro'], 'Profile')
+    required(profile, ['name', 'email', 'url', 'headline', 'intro', 'personal'], 'Profile')
+    personal = profile['personal']
+    required(personal, ['photos', 'home_photo', 'channel', 'channel_url', 'hobbies'], 'Personal')
+    check_link(personal['channel_url'])
+    for photo in [personal['home_photo'], *personal['photos']]:
+        required(photo, ['title', 'image', 'alt'], 'Photograph')
+        check_link(photo['image'])
     publications = read_yaml('publications.yml') or []
     ids = set()
     for paper in publications:
@@ -129,6 +135,7 @@ def main():
     render('publications.html', '/publications/', 'Publications', 'Papers and preprints by Mehrab Hamidi on deep learning, optimization, and interpretability.', 'publications')
     render('news.html', '/news/', 'News', 'Research news and milestones from Mehrab Hamidi.', 'news')
     render('blog.html', '/blog/', 'Research notes', 'Notes on neural networks, interpretability, and temporal graph learning.', 'blog')
+    render('personal.html', '/personal/', 'Personal', 'See photographs by Mehrab Hamidi, meet his cat Iran, and watch the animations he makes with his partner for Neda Stories.', 'personal', personal=personal)
     render('cv.html', '/cv/', 'Curriculum vitae', 'Education, research experience, and selected publications of Mehrab Hamidi.', 'cv')
     render('404.html', '/404.html', 'Page not found', 'Find publications, research notes, and contact details for Mehrab Hamidi.', '')
     for post in posts:
