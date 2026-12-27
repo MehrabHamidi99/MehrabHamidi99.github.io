@@ -1,4 +1,9 @@
 # A short update needs only a date, title, text, and optional link.
+- date: '2026-12-16'
+  category: Conference
+  title: Our paper on SGD and initialization was accepted at ICLR 2027
+  text: When many networks can learn the same function, which representation does SGD choose? We show how the starting weights shape the answer in two-layer ReLU networks.
+  url: /publications/#sgd-representation
 - date: '2026-11-16'
   category: Research
   title: A Floquet view of recurrent memory

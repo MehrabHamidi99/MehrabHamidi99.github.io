@@ -52,18 +52,22 @@ experience:
     organization: McGill University
     detail: Worked on biological causality and variational likelihood-free inference using genotype and phenotype data.
   - period: 2020–2021
-    role: Machine Learning Scientist
-    organization: AIMed
+    role: Machine Learning Engineer
+    organization: AI-Med
     detail: Worked on deep learning for medical imaging, including CT-based analysis of COVID-19 and lung disease.
   - period: 2019–2020
     role: Machine Learning Engineer
     organization: FANAP
     detail: Worked on automatic speech recognition with convolutional models for temporal features.
+  - period: 2018–2021
+    role: Undergraduate Research Assistant
+    organization: Sharif University of Technology
+    detail: Studied mutations in non-coding RNA and contributed to software for classifying genes.
 skills:
   - name: Research
     items: [Deep learning, Optimization, Interpretability, Graph neural networks, Statistical inference]
   - name: Tools
-    items: [Python, PyTorch, NumPy, NetworkX, R, Julia, C++, LaTeX]
+    items: [Python, PyTorch, JAX, NumPy, NetworkX, R, Julia, C++, LaTeX]
   - name: Mathematical foundations
     items: [Topology, Measure theory, Convex optimization, Game theory]
 award: Inter-Math-AI Scholarship, 2024

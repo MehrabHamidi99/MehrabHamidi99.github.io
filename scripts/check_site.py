@@ -49,6 +49,15 @@ def main():
             elif url.fragment and target in pages and unquote(url.fragment) not in pages[target].ids:
                 failures.append(f'{label}: missing anchor {link}')
     for name in ['sitemap.xml', 'feed.xml']: ET.parse(ROOT / name)
+    cv_page = pages.get(ROOT / 'cv/index.html')
+    for name in ['cv-one-page.pdf', 'cv-extended.pdf']:
+        pdf = ROOT / 'assets/pdf' / name
+        if not pdf.is_file() or not pdf.read_bytes().startswith(b'%PDF-'):
+            failures.append(f'Missing or invalid CV: {name}')
+        if not cv_page or '/assets/pdf/' + name not in cv_page.links:
+            failures.append(f'CV page must link to {name}')
+    if any((ROOT / 'cv').rglob('*.tex')):
+        failures.append('Unexpected LaTeX source in the public CV directory')
     # Output is allowlisted by the builder: do not leak drafts, source, or the legacy demo tree.
     for excluded in ['content', '_posts', '_projects', 'README.md', 'portfolio', '.git']:
         if (ROOT / excluded).exists(): failures.append(f'Unexpected published source: {excluded}')

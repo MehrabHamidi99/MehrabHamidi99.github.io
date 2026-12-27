@@ -50,7 +50,9 @@ def main():
         ids.add(paper['id'])
         if paper['type'] not in ['Preprint', 'Conference', 'Workshop', 'Journal', 'Thesis']:
             raise ValueError(f'Unknown publication type: {paper["type"]}')
-        if not isinstance(paper['year'], int) or paper['year'] > TODAY.year:
+        accepted = paper['type'] == 'Conference' and paper.get('status') == 'Accepted'
+        latest_year = TODAY.year + 1 if accepted else TODAY.year
+        if not isinstance(paper['year'], int) or paper['year'] > latest_year:
             raise ValueError(f'Invalid publication year: {paper["year"]}')
         paper.setdefault('selected', False)
         paper.setdefault('note', '')
@@ -58,6 +60,11 @@ def main():
             required(link, ['label', 'url'], paper['title'])
             check_link(link['url'])
     publications.sort(key=lambda p: p['year'], reverse=True)
+    products = read_yaml('products.yml') or []
+    for product in products:
+        required(product, ['name', 'category', 'summary', 'url', 'github', 'icon', 'preview', 'preview_alt'], 'Product')
+        for key in ['url', 'github', 'icon', 'preview']:
+            check_link(product[key])
     news = read_yaml('news.yml') or []
     for item in news:
         required(item, ['date', 'category', 'title', 'text'], 'News')
@@ -94,7 +101,7 @@ def main():
     env.filters['author_highlight'] = lambda value: Markup('<strong>Mehrab Hamidi</strong>').join(escape(part) for part in value.split('Mehrab Hamidi'))
     schema = {'@context': 'https://schema.org', '@type': 'Person', 'name': profile['name'], 'url': profile['url'], 'jobTitle': 'Machine Learning Researcher', 'image': profile['url'] + '/assets/portfolio/portrait-mila.jpg', 'sameAs': [item['url'] for item in profile['links']]}
     asset_version = hashlib.sha256(b''.join((ROOT / 'portfolio/static' / name).read_bytes() for name in ['site.css', 'site.js'])).hexdigest()[:12]
-    context = dict(asset_version=asset_version, profile=profile, publications=publications, news=news, posts=posts, year=TODAY.year, schema=schema, post=None)
+    context = dict(asset_version=asset_version, profile=profile, publications=publications, products=products, news=news, posts=posts, year=TODAY.year, schema=schema, post=None)
     # Only this generated directory is replaced; authored content and legacy assets stay intact.
     if OUT.is_symlink():
         raise ValueError('_site must not be a symlink')
@@ -105,7 +112,7 @@ def main():
     (OUT / 'assets/img').mkdir(parents=True)
     shutil.copy2(ROOT / 'assets/img/Mila_09_262739.jpg', OUT / 'assets/img/Mila_09_262739.jpg')
     (OUT / 'assets/pdf').mkdir(parents=True)
-    for filename in ['Thesis.pdf', 'cv_june2026.pdf', 'cv_2024_i.pdf', 'ICML2025_Template.pdf']:
+    for filename in ['Thesis.pdf', 'cv-one-page.pdf', 'cv-extended.pdf', 'cv_june2026.pdf', 'cv_2024_i.pdf', 'ICML2025_Template.pdf']:
         shutil.copy2(ROOT / 'assets/pdf' / filename, OUT / 'assets/pdf' / filename)
     routes = []
 
@@ -141,7 +148,7 @@ def main():
     ET.ElementTree(rss).write(OUT / 'feed.xml', encoding='utf-8', xml_declaration=True)
     (OUT / 'robots.txt').write_text('User-agent: *\nAllow: /\nSitemap: ' + profile['url'] + '/sitemap.xml\n')
     (OUT / '.nojekyll').touch()
-    print(f'Built {len(routes) + 1} pages, {len(publications)} publications, {len(news)} updates, {len(posts)} posts into {OUT}')
+    print(f'Built {len(routes) + 1} pages, {len(publications)} publications, {len(products)} product{"s" if len(products) != 1 else ""}, {len(news)} updates, {len(posts)} posts into {OUT}')
 
 
 if __name__ == '__main__':

@@ -1,5 +1,22 @@
 # Keep newest work first. Use selected: true to feature a paper on the homepage.
 # Label preprints and workshops accurately; link to the official record.
+- id: sgd-representation
+  title: SGD Selects Initialization-Dependent Representation in Overparameterized ReLU Networks
+  authors: Nikos Tsikouras, Yorgos Pantis, Ahmed Mehdi Inane, Mehrab Hamidi, Ioannis Mitliagkas
+  year: 2027
+  venue: ICLR 2027
+  type: Conference
+  status: Accepted
+  topic: Optimization
+  selected: true
+  summary: A two-layer ReLU network can represent the same linear function in many ways. For Gaussian inputs and small initial weights, we show that initialization predicts each neuron’s share of the function learned by SGD.
+  links:
+    - label: arXiv
+      url: https://arxiv.org/abs/2611.30467
+    - label: OpenReview
+      url: https://openreview.net/forum?id=89FRXvSV2e
+    - label: PDF
+      url: https://arxiv.org/pdf/2611.30467
 - id: geometry-sam
   title: Navigating Potholes with Geometry-Aware Sharpness Minimization
   authors: Simon Dufort-Labbé, Mehrab Hamidi, Razvan Pascanu, Ioannis Mitliagkas, Damien Scieur, Aristide Baratin

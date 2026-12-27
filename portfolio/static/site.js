@@ -41,6 +41,18 @@ if (menu && navigation) {
   });
   navigation.addEventListener('click', event => { if (event.target.closest('a')) closeMenu(); });
 }
+const productSection = document.getElementById('products');
+if (navigation && productSection && 'IntersectionObserver' in window) {
+  const homeLink = navigation.querySelector('a[href="/"]');
+  const productsLink = navigation.querySelector('a[href="/#products"]');
+  const sectionObserver = new IntersectionObserver(([entry]) => {
+    const inProducts = entry.isIntersecting;
+    const [current, other] = inProducts ? [productsLink, homeLink] : [homeLink, productsLink];
+    other.removeAttribute('aria-current');
+    current.setAttribute('aria-current', inProducts ? 'location' : 'page');
+  }, { rootMargin: '-100px 0px -150px' });
+  sectionObserver.observe(productSection);
+}
 const controls = document.querySelector('.publication-controls');
 if (controls) {
   controls.hidden = false;

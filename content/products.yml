@@ -1,0 +1,8 @@
+- name: CitePeek
+  category: Zotero 10 plugin
+  summary: Click a citation in Zotero’s PDF reader to see the abstract and related papers. Save the paper to a collection with its arXiv PDF when available.
+  url: https://mehrabhamidi99.github.io/zotero-citepeek/
+  github: https://github.com/MehrabHamidi99/zotero-citepeek
+  icon: /assets/portfolio/logos/citepeek.svg
+  preview: /assets/portfolio/citepeek-preview.png
+  preview_alt: CitePeek displays the abstract of “Attention Is All You Need” beside its citation in a PDF.

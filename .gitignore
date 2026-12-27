@@ -15,3 +15,5 @@ vendor
 .venv/
 __pycache__/
 .DS_Store
+# Independent Overleaf checkout. Only the two exported PDFs are public.
+/cv/

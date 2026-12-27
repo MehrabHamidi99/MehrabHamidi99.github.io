@@ -13,6 +13,10 @@ A static research portfolio for GitHub Pages. Edit the files in `content/`; GitH
 
 Keep **Settings → Pages → Deploy from a branch → gh-pages / (root)**, as used by this repository. No new hosting service or custom domain is needed.
 
+## Add a product
+
+Copy the CitePeek entry in `content/products.yml` and update its details, links, and image paths. Put the icon and screenshot in `portfolio/static/` and refer to them under `/assets/portfolio/`. The homepage shows products in file order at `/#products`.
+
 ## Add news
 
 Add an entry to `content/news.yml`. Keep indentation and quote dates. The newest entries appear first automatically; the homepage shows the latest three.
@@ -54,15 +58,17 @@ The URL is `/blog/my-new-post/`. Keep the slug stable after publishing so shared
 
 ## Add a publication
 
-Copy an entry in `content/publications.yml`. Use a unique lowercase `id`, a numeric `year`, and one of `Conference`, `Workshop`, `Journal`, `Preprint`, or `Thesis` for `type`. Set `selected: true` for a homepage feature. Keep the homepage selection focused (the current design features three papers). Publication links accept `https://…` or a local `/…` path. Titles containing a colon should be quoted.
+Copy an entry in `content/publications.yml`. Use a unique lowercase `id`, a numeric `year`, and one of `Conference`, `Workshop`, `Journal`, `Preprint`, or `Thesis` for `type`. Set `selected: true` for a homepage feature. Use `status: Accepted` for a confirmed conference acceptance in the following year. Remove the status when the proceedings appear. Publication links accept `https://…` or a local `/…` path. Titles containing a colon should be quoted.
 
 The build preserves author order and highlights Mehrab's name. It sorts by year, keeping file order within the same year. Distinguish preprints from accepted publications and workshops from main conferences.
 
 ## Update bio, skills, CV, and contact
 
-Edit `content/profile.yml` for the homepage and on-page CV details. The single **View CV (PDF)** button on `/cv/` opens `assets/pdf/cv_june2026.pdf`, the supplied June 2026 CV. To update that PDF later, replace this file while keeping its filename; the next deployment publishes it automatically. The old PDF URL is preserved for existing external links, but is no longer linked from the CV page. The thesis remains at its existing URL.
+Edit `content/profile.yml` for the homepage and on-page CV details. The CV page links to `assets/pdf/cv-one-page.pdf` and `assets/pdf/cv-extended.pdf`. Older PDF URLs remain available for existing links.
 
-The original portrait is kept in `assets/img/Mila_09_262739.jpg`, and the unchanged CV is in `assets/pdf/cv_june2026.pdf`. Both originals are committed to this repository and included in the published assets. `portfolio/static/portrait-mila.jpg` is a smaller web copy of the portrait.
+The separate Overleaf checkout in `cv/` is ignored by the website repository. To refresh the PDFs from that checkout, run `./cv/build.sh` and copy `cv/output/pdf/cv-one-page.pdf` and `cv/output/pdf/cv-extended.pdf` to `assets/pdf/`. The GitHub Pages build only needs the exported PDFs.
+
+The original portrait is kept in `assets/img/Mila_09_262739.jpg`. `portfolio/static/portrait-mila.jpg` is the smaller web copy.
 
 Use the sun/moon button in the header to switch between light and dark themes. Light mode is the default. Your explicit light/dark choice is remembered across pages and visits, regardless of the browser or operating-system theme.
 
@@ -84,7 +90,7 @@ Open http://localhost:8000. Re-run the build after content or template changes, 
 
 ## Structure
 
-- `content/`: editable profile, publications, news, and Markdown posts.
+- `content/`: editable profile, publications, products, news, and Markdown posts.
 - `portfolio/templates/`: page layouts and shared components.
 - `portfolio/static/`: stylesheet, small progressive-enhancement script, and portrait.
 - `scripts/build_site.py`: validates content and generates pages, RSS, sitemap, and selected assets.
@@ -96,7 +102,10 @@ The previous al-folio/Jekyll files are retained as historical source, but are **
 
 ## Content provenance
 
-Recent additions were checked on 16 November 2026:
+- [SGD and initialization](https://arxiv.org/abs/2611.30467) was accepted at [ICLR 2027](https://mitliagkas.github.io/publications/). The announcement uses the [conference decision date](https://iclr.cc/Conferences/2027/Dates).
+- The CitePeek icon and preview come from the [plugin website](https://mehrabhamidi99.github.io/zotero-citepeek/).
+
+Earlier additions checked on 16 November 2026
 
 - [Navigating Potholes](https://arxiv.org/abs/2605.16134): arXiv preprint, submitted 15 May 2026.
 - [T-GRAB](https://doi.org/10.1145/3770854.3785699): KDD 2026 publication, also listed on [Mila](https://mila.quebec/en/directory/mehrab-hamidi). The [earlier arXiv version](https://arxiv.org/abs/2507.10183) records the KDD 2025 workshop oral.

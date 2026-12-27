@@ -1,7 +1,18 @@
 {% macro paper_card(paper, compact=false) %}
 <article class="paper {% if compact %}paper-featured{% endif %}" id="{{ paper.id }}" data-paper data-type="{{ paper.type }}" data-search="{{ (paper.title ~ ' ' ~ paper.authors ~ ' ' ~ paper.topic ~ ' ' ~ paper.year ~ ' ' ~ paper.venue)|lower }}">
   {% if compact %}<div class="paper-art art-{{ paper.id }}" aria-hidden="true">
-    {% if paper.id == 'geometry-sam' %}
+    {% if paper.id == 'sgd-representation' %}
+    <svg viewBox="0 0 240 170" fill="none">
+      <g stroke="currentColor" stroke-width="1.5">
+        <circle cx="120" cy="85" r="71" stroke-dasharray="3 5"/>
+        <path d="M81 26Q153 8 184 55M132 15Q166 23 184 55M189 102Q198 79 184 55M158 145Q83 156 56 115M105 154Q72 145 56 115M50 69Q42 93 56 115"/>
+        <path d="M32 126L208 44" stroke-dasharray="4 4"/>
+      </g>
+      <g fill="currentColor"><circle cx="81" cy="26" r="4"/><circle cx="132" cy="15" r="4"/><circle cx="189" cy="102" r="4"/><circle cx="158" cy="145" r="4"/><circle cx="105" cy="154" r="4"/><circle cx="50" cy="69" r="4"/></g>
+      <path d="M56 115L184 55" stroke="var(--accent)" stroke-width="2"/>
+      <g fill="var(--accent)"><circle cx="56" cy="115" r="6"/><circle cx="184" cy="55" r="6"/></g>
+    </svg><span>Neuron alignment</span>
+    {% elif paper.id == 'geometry-sam' %}
     <svg viewBox="0 0 240 170" fill="none"><g stroke="currentColor" stroke-width="1.3"><ellipse cx="120" cy="85" rx="100" ry="60" transform="rotate(-24 120 85)"/><ellipse cx="120" cy="85" rx="79" ry="45" transform="rotate(-24 120 85)"/><ellipse cx="120" cy="85" rx="56" ry="31" transform="rotate(-24 120 85)"/><ellipse cx="120" cy="85" rx="32" ry="17" transform="rotate(-24 120 85)"/></g><path d="M30 115L65 69L87 101L112 65L123 83" stroke="#b75230" stroke-width="2.5"/><circle cx="123" cy="83" r="5" fill="#b75230"/></svg><span>Loss landscape geometry</span>
     {% elif paper.id == 't-grab' %}
     <svg viewBox="0 0 240 170" fill="none"><g stroke="currentColor" stroke-width="1.4"><path d="M40 50L100 35L175 65L205 125L125 120L60 135L40 50L125 120L100 35L60 135M175 65L125 120"/><path d="M15 155H225" stroke-dasharray="3 5"/></g><g fill="#52756c"><circle cx="40" cy="50" r="7"/><circle cx="100" cy="35" r="7"/><circle cx="175" cy="65" r="7"/><circle cx="205" cy="125" r="7"/><circle cx="125" cy="120" r="7"/><circle cx="60" cy="135" r="7"/></g><path d="M40 50L125 120L205 125" stroke="#b75230" stroke-width="2.8"/><circle cx="125" cy="120" r="7" fill="#b75230"/></svg><span>Reasoning across time</span>
@@ -10,7 +21,7 @@
     {% endif %}
   </div>{% endif %}
   <div class="paper-content">
-    <div class="paper-meta"><span class="venue">{{ paper.venue }}</span><span>{{ paper.year }}</span>{% if not compact %}<span class="type-tag">{{ paper.type }}</span>{% endif %}</div>
+    <div class="paper-meta"><span class="venue">{{ paper.venue }}</span><span>{{ paper.status|default(paper.year) }}</span>{% if not compact %}<span class="type-tag">{{ paper.type }}</span>{% endif %}</div>
     <h3><a href="{{ paper.links[0].url }}">{{ paper.title }}</a></h3>
     <p class="authors">{{ paper.authors|author_highlight }}</p>
     <p class="paper-summary">{{ paper.summary }}</p>
